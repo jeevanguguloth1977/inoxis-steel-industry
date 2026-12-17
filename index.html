@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}</style>
+<title>Inoxis Steel Industry</title>
+<meta name="claude:search" content="Marketing website for Inoxis Steel Industry, a Hyderabad manufacturer of stainless steel commercial kitchen and hospital equipment. Browse cooking ranges, kitchen equipment and hospital steel, step through the drawing to delivery process, explore an interactive kitchen layout and send a quote request on WhatsApp. Bright steel and teal look with scroll animations.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: bright brushed-steel hero, dark teal process and contact bands, steel-grey sections between. Heat glow (ember) is the only warm colour. */
+:root{
+  --ink:#0B1B22; --ink-2:#12303A; --teal:#0C6A70; --teal-2:#19B5AE; --ember:#E4572E;
+  --steel-1:#F4F7F8; --steel-2:#E1E8EB; --steel-3:#B9C6CC; --text:#16262D; --muted:#53666E; --white:#fff;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --t:2.2s;
+  color-scheme:light;
+}
+html.skip{--t:0s}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--steel-1);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:60}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.dark .eyebrow{color:var(--teal-2)}
+:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px;border-radius:4px}
+
+/* progress */
+.bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--teal-2));z-index:70}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--steel-2)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:8px}
+.brand{position:relative;display:flex;align-items:center;gap:0;text-decoration:none}
+.brand img{height:44px;width:auto;mix-blend-mode:multiply;display:block}
+.brand .mk{transform-origin:50% 50%;animation:mkIn .9s cubic-bezier(.2,1.3,.3,1) both,mkTurn 5s ease-in-out infinite;animation-delay:calc(var(--t) + .1s),calc(var(--t) + 1.8s)}
+.brand .wd{animation:wdIn .9s var(--ease) both;animation-delay:calc(var(--t) + .45s)}
+.brand::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--teal-2));transform-origin:left;transform:scaleX(0);opacity:0;animation:uline 5s ease-in-out infinite;animation-delay:calc(var(--t) + 1.8s)}
+.brand:hover .mk{animation:mkHover .8s var(--ease)}
+@keyframes mkIn{from{opacity:0;transform:rotate(-140deg) scale(.3)}to{opacity:1;transform:none}}
+@keyframes wdIn{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@keyframes mkTurn{0%,60%{transform:none}80%{transform:perspective(500px) rotateY(180deg) scale(1.1)}100%{transform:perspective(500px) rotateY(360deg)}}
+@keyframes mkHover{from{transform:none}50%{transform:perspective(500px) rotateY(180deg) scale(1.12)}to{transform:perspective(500px) rotateY(360deg)}}
+@keyframes uline{0%,55%{transform:scaleX(0);opacity:0}62%{opacity:1}80%{transform:scaleX(1);opacity:1}95%,100%{transform:scaleX(1);opacity:0}}
+
+/* intro splash */
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(70% 60% at 50% 45%,#12303A,var(--ink));display:grid;place-content:center;justify-items:center;gap:28px;pointer-events:none;animation:splashOut .75s 1.9s var(--ease) forwards}
+html.skip .splash{display:none}
+.splash .card{background:#fff;border-radius:24px;padding:clamp(18px,4vw,34px) clamp(22px,5vw,48px);box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);animation:cardIn .8s var(--ease) both}
+.splash .brand img{height:clamp(40px,11vw,84px)}
+.splash .brand .mk{animation:mkIn 1s .15s cubic-bezier(.2,1.3,.3,1) both}
+.splash .brand .wd{animation:wdIn 1s .6s var(--ease) both}
+.splash .brand::after{display:none}
+.splash .load{width:min(220px,60vw);height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.splash .load i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-2));transform-origin:left;animation:fill 1.7s .1s cubic-bezier(.5,0,.2,1) both}
+.splash p{margin:0;color:#8FB3BA;font:700 .74rem var(--body);letter-spacing:.2em;text-transform:uppercase;text-align:center;animation:fade .8s .9s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes splashOut{to{transform:translateY(-100%);visibility:hidden}}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:.88rem;font-weight:600;color:var(--muted);position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:hover{color:var(--ink)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 .92rem var(--body);text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s,color .3s;position:relative;overflow:hidden}
+.btn.primary{background:var(--teal);color:#fff;box-shadow:0 10px 24px -10px rgba(12,106,112,.7)}
+.btn.primary::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.6s 1.6s infinite}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 28px -10px rgba(12,106,112,.8)}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.dark .btn.ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.dark .btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn.small{padding:10px 18px;font-size:.84rem}
+@keyframes shine{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#F8FAFB 0%,#DCE4E8 52%,#F3F6F7 100%)}
+.hero::before{content:"";position:absolute;inset:-20% -40%;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%);animation:sweep 9s ease-in-out infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(11,27,34,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-45%)}55%,100%{transform:translateX(45%)}}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding-block:64px 72px}
+.hero-grid>*{min-width:0}
+.hero h1{font-size:clamp(2.7rem,5.8vw,5.6rem);overflow-wrap:break-word;font-weight:900;color:var(--ink);margin:16px 0 22px}
+.hero h1 .ln{display:block;animation:up 1s var(--ease) both;animation-delay:var(--t)}
+.hero h1 .ln:nth-child(2){animation-delay:calc(var(--t) + .12s)}
+.hero h1 .ln:nth-child(3){animation-delay:calc(var(--t) + .24s);color:var(--teal)}
+@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.hero .eyebrow{animation:up .8s var(--ease) both;animation-delay:var(--t)}
+.lede{max-width:46ch;font-size:1.1rem;color:var(--muted);animation:up 1s var(--ease) both;animation-delay:calc(var(--t) + .36s)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;animation:up 1s var(--ease) both;animation-delay:calc(var(--t) + .48s)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:30px 0 0;animation:up 1s var(--ease) both;animation-delay:calc(var(--t) + .6s)}
+.tags li{font-size:.78rem;font-weight:700;padding:6px 14px;border:1px solid var(--steel-3);border-radius:999px;color:var(--ink-2);background:rgba(255,255,255,.6)}
+.hero-visual{position:relative;min-height:380px;animation:up 1.2s var(--ease) both;animation-delay:calc(var(--t) + .2s)}
+.hero-visual .glow{position:absolute;left:50%;top:30%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(228,87,46,.55),rgba(228,87,46,0) 68%);filter:blur(10px);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}}
+.hero-visual img{position:relative;mix-blend-mode:multiply;width:100%;max-width:560px;margin:0 auto;transition:transform .2s ease-out;will-change:transform}
+.chip{position:absolute;z-index:3;background:#fff;border:1px solid var(--steel-2);border-radius:14px;padding:10px 14px;font-size:.8rem;font-weight:700;color:var(--ink);box-shadow:0 14px 30px -14px rgba(11,27,34,.35);display:flex;align-items:center;gap:10px;animation:float 5s ease-in-out infinite}
+.chip svg{width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip.c1{left:0;top:14%}
+.chip.c2{right:0;top:44%;animation-delay:-1.6s}
+.chip.c3{left:6%;bottom:6%;animation-delay:-3.1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* marquee */
+.marq{background:var(--ink);color:#fff;overflow:hidden;border-block:1px solid #000}
+.marq-track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq span{font:800 1.5rem var(--display);text-transform:uppercase;letter-spacing:.06em;padding:16px 28px;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.marq span::after{content:"";width:9px;height:9px;background:var(--teal-2);transform:rotate(45deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding-block:96px}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:end;margin-bottom:48px}
+.sec-head h2{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;color:var(--ink);margin-top:12px}
+.sec-head p{color:var(--muted);font-size:1.05rem;max-width:52ch}
+.dark{background:var(--ink);color:#E7EEF0}
+.dark .sec-head h2{color:#fff}
+.dark .sec-head p{color:#9FB2B9}
+
+/* stats */
+.stats{background:#fff;border-bottom:1px solid var(--steel-2)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:36px 24px;border-left:1px solid var(--steel-2)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:900 clamp(2.8rem,6vw,4.4rem)/1 var(--display);color:var(--teal);font-variant-numeric:tabular-nums}
+.stat b small{font-size:.5em;margin-left:4px;color:var(--ink)}
+.stat span{display:block;margin-top:8px;font-size:.9rem;font-weight:600;color:var(--muted)}
+
+/* range */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tab{font:700 .9rem var(--body);padding:12px 22px;border-radius:999px;background:#fff;color:var(--ink);border:1.5px solid var(--steel-3);cursor:pointer;transition:all .3s var(--ease)}
+.tab:hover{border-color:var(--teal)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.panel.on{display:grid}
+.panel.on .pic{animation:pop .7s var(--ease) both}
+.panel.on .info>*{animation:up .7s var(--ease) both}
+.panel.on .info>*:nth-child(2){animation-delay:.06s}.panel.on .info>*:nth-child(3){animation-delay:.12s}.panel.on .info>*:nth-child(4){animation-delay:.18s}.panel.on .info>*:nth-child(5){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(14px)}to{opacity:1;transform:none}}
+.pic{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--steel-2);box-shadow:0 30px 60px -34px rgba(11,27,34,.45)}
+.pic img{width:100%;height:auto;object-fit:contain}
+.info h3{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--ink);margin:10px 0 12px}
+.info .sub{color:var(--muted);margin-bottom:18px}
+.checks{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:.95rem}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 6px;padding:0}
+.pills li{font-size:.8rem;font-weight:700;padding:6px 13px;border-radius:8px;background:var(--steel-2);color:var(--ink-2)}
+.lab{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+
+/* process */
+.proc{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.proc-pic{position:sticky;top:96px;border-radius:22px;overflow:hidden;border:1px solid #23404a}
+.proc-pic img{width:100%;height:auto;object-fit:contain}
+.tl{position:relative;margin:0;padding:0 0 0 52px;list-style:none;display:grid;gap:34px;--p:0}
+.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:#27424c}
+.tl::after{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal-2),var(--teal));transform:scaleY(var(--p));transform-origin:top}
+.tl li{position:relative;opacity:.45;transition:opacity .5s}
+.tl li.on{opacity:1}
+.tl li::before{content:"";position:absolute;left:-45px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid #3a5a66;transition:all .5s var(--ease)}
+.tl li.on::before{background:var(--teal-2);border-color:var(--teal-2);box-shadow:0 0 0 6px rgba(25,181,174,.22)}
+.tl h3{font-size:1.9rem;font-weight:800;color:#fff;margin-bottom:6px}
+.tl p{color:#9FB2B9;max-width:46ch}
+.week{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;background:#0F2730;border:1px solid #23404a}
+.week{align-items:center}
+.week img{width:100%;height:auto;object-fit:contain;display:block}
+.week div{padding:36px}
+.week h3{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:#fff;margin:10px 0 18px}
+.week .checks li{color:#DCE7EA}
+
+/* factory video */
+.vid-grid{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center}
+.vid-copy h2{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;color:#fff;margin:12px 0 18px}
+.vid-copy p.lead{color:#9FB2B9;max-width:48ch;margin-bottom:22px}
+.vid-copy .checks li{color:#DCE7EA}
+.vid{position:relative;width:min(100%,340px);aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;border:6px solid #1d3d48;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px #2c5360}
+.vid video{display:block;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
+.vid .play{position:absolute;inset:0 0 56px 0;display:grid;place-items:center;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6))}
+.vid .play span{position:relative;width:78px;height:78px;border-radius:50%;background:var(--teal-2);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.vid .play span::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--teal-2);animation:ring 1.8s infinite}
+.vid .play:hover span{transform:scale(1.08)}
+.vid .play svg{width:30px;height:30px;fill:var(--ink);margin-left:4px}
+.vid .play small{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font:700 .82rem var(--body);letter-spacing:.08em;text-transform:uppercase}
+
+.vctl{position:absolute;left:0;right:0;bottom:0;z-index:2;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font:700 .78rem var(--body);font-variant-numeric:tabular-nums}
+.vctl button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;padding:0}
+.vctl button:hover{background:rgba(255,255,255,.3)}
+.vctl svg{width:18px;height:18px;fill:#fff}
+.vctl input{flex:1;min-width:0;height:28px;margin:0;accent-color:var(--teal-2);background:transparent;cursor:pointer}
+.vctl span{flex:none;min-width:2.4em;text-align:center}
+
+/* concept strip */
+.concept{background:#fff}
+.concept h2{font-size:clamp(2.2rem,6vw,4.8rem);font-weight:800;color:var(--ink);max-width:16ch;margin-bottom:36px}
+.concept h2 em{font-style:normal;color:var(--teal)}
+.stages{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:16px;align-items:start}
+.stage{min-width:0}
+.stage .tag{display:inline-block;font:800 1.1rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ink-2);padding:8px 22px;border-radius:10px 10px 0 0}
+.stage .frame{aspect-ratio:6/5;background:#EEF3F5;border:1px solid var(--steel-2);border-radius:0 18px 18px 18px;overflow:hidden;display:grid;place-items:center;box-shadow:0 26px 50px -34px rgba(11,27,34,.45)}
+.stage .frame img{width:100%;height:100%;object-fit:contain;display:block}
+.stage h3{font:800 1.5rem var(--display);text-transform:uppercase;color:var(--ink);margin:14px 0 4px}
+.stage p{color:var(--muted);font-size:.92rem}
+.arrow{align-self:center;width:44px;height:44px;border-radius:50%;background:var(--ink-2);display:grid;place-items:center;margin-top:-40px}
+.arrow svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* layout explorer */
+.lay{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.lay-stage{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--steel-2);box-shadow:0 30px 60px -34px rgba(11,27,34,.4)}
+.dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:800 .8rem var(--body);cursor:pointer;display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
+.dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--teal);opacity:0;transform:scale(.7)}
+.dot.on{background:var(--teal);transform:scale(1.15)}
+.dot.on::after{animation:ring 1.6s infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.7)}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps button{width:100%;text-align:left;background:transparent;border:0;border-left:3px solid var(--steel-2);padding:14px 18px;cursor:pointer;font:inherit;color:var(--muted);transition:all .35s var(--ease)}
+.steps button b{display:block;font:800 1.5rem var(--display);text-transform:uppercase;color:var(--ink);letter-spacing:.02em}
+.steps button span{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s var(--ease),opacity .4s}
+.steps button.on{border-left-color:var(--teal);background:#fff}
+.steps button.on span{max-height:80px;opacity:1;margin-top:2px}
+.steps button:hover{border-left-color:var(--teal-2)}
+
+/* why */
+.why-top{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;margin-bottom:48px}
+.why-top .kit{border-radius:22px;overflow:hidden;border:1px solid var(--steel-2);background:#fff}
+.why-top .kit img{width:100%;height:auto;object-fit:contain;display:block}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--steel-3)}
+.why{padding:30px 28px 34px 0;border-bottom:1px solid var(--steel-2);transition:transform .4s var(--ease)}
+.why:nth-child(3n+2),.why:nth-child(3n){padding-left:28px;border-left:1px solid var(--steel-2)}
+.why svg{width:44px;height:44px;stroke:var(--teal);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px;transition:transform .5s var(--ease)}
+.why:hover svg{transform:translateY(-4px) rotate(-6deg)}
+.why h3{font-size:1.6rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+.why p{color:var(--muted);font-size:.95rem}
+.range-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;align-items:center}
+.range-chips .lab{margin:0 8px 0 0}
+.range-chips span.c{font-weight:700;font-size:.88rem;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff}
+
+/* contact */
+.contact{background:linear-gradient(160deg,#0B1B22 0%,#0F3A42 100%)}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 10%,rgba(25,181,174,.22),transparent 70%);pointer-events:none}
+.contact .wrap{position:relative}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:900;color:#fff;margin:12px 0 18px}
+.contact h2 em{font-style:normal;color:var(--teal-2)}
+.contact .eyebrow{color:var(--teal-2)}
+.contact .lead{color:#A9BDC4;max-width:44ch}
+.details{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:16px}
+.details li{display:flex;gap:14px;align-items:flex-start;color:#DCE7EA}
+.details svg{flex:none;width:22px;height:22px;margin-top:2px;stroke:var(--teal-2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.details b{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#7F959D}
+.details a.ig{font-size:1.1rem;font-weight:700;color:#fff;text-decoration:none;border-bottom:2px solid var(--teal-2);padding-bottom:1px;transition:color .3s,border-color .3s}
+.details a.ig:hover{color:var(--teal-2)}
+.details span{font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;user-select:all}
+.form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px;display:grid;gap:16px}
+.form h3{font-size:1.9rem;font-weight:800;color:#fff}
+.form label{display:grid;gap:6px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9FB2B9}
+.form input,.form select,.form textarea{font:500 1rem var(--body);background:#fff;color:var(--ink);border:2px solid transparent;border-radius:12px;padding:12px 14px;width:100%;text-transform:none;letter-spacing:0}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--teal-2)}
+.form textarea{resize:vertical;min-height:90px}
+.form .btn{justify-content:center}
+.form small{color:#7F959D;font-size:.8rem}
+
+footer{background:#06121A;color:#8FA3AA;padding-block:36px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;font-size:.88rem}
+footer .logo{background:#fff;border-radius:10px;padding:6px 12px}
+footer .logo img{height:36px;width:auto}
+footer b{color:#fff}
+
+/* reveal */
+.rv.pre{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.pre.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .sec{padding-block:64px}
+  .vid-grid{grid-template-columns:1fr;gap:36px}
+  .hero-grid,.sec-head,.panel.on,.proc,.week,.lay,.why-top,.c-grid{grid-template-columns:1fr}
+  .hero-grid{padding-block:40px 48px}
+  .hero-visual{min-height:0}
+  .chip.c1{left:0;top:2%}.chip.c2{right:0;top:38%}.chip.c3{left:0;bottom:2%}
+  .proc-pic{position:relative;top:0;max-width:420px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:24px 16px;border-top:1px solid var(--steel-2)}
+  .stat:nth-child(odd){border-left:0;padding-left:0}.stat:nth-child(-n+2){border-top:0}
+  .grid6{grid-template-columns:1fr 1fr}
+  .why,.why:nth-child(n){padding:26px 18px 28px 0;border-left:0}
+  .why:nth-child(even){padding-left:18px;border-left:1px solid var(--steel-2)}
+  .stages{grid-template-columns:1fr;gap:22px}
+  .arrow{display:none}
+}
+@media (max-width:520px){
+  .grid6{grid-template-columns:1fr}
+  .why:nth-child(even){padding-left:0;border-left:0}
+  .brand img{height:36px}
+  .btn{padding:12px 18px}
+  .chip{font-size:.72rem;padding:8px 10px}
+  .week div{padding:24px 20px}
+  .form{padding:22px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .splash{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv.pre{opacity:1;transform:none}
+}
+</style>
+
+</head>
+<body>
+<div class="splash" aria-hidden="true">
+  <div class="card"><div class="brand"><img class="mk" src="img/logo-mark.jpg" alt="" width="174" height="168"><img class="wd" src="img/logo-word.jpg" alt="" width="542" height="168"></div></div>
+  <div class="load"><i></i></div>
+  <p>Crafted with precision. Built for performance.</p>
+</div>
+<div class="bar" id="bar"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Inoxis Steel Industry, home"><img class="mk" src="img/logo-mark.jpg" alt="" width="174" height="168"><img class="wd" src="img/logo-word.jpg" alt="" width="542" height="168"></a>
+    <ul>
+      <li><a href="#range">Range</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#factory">Factory</a></li>
+      <li><a href="#layout">Kitchen layout</a></li>
+      <li><a href="#why">Why Inoxis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn primary small" href="#contact">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Commercial kitchen and hospital equipment · Hyderabad</p>
+      <h1><span class="ln">Strength.</span><span class="ln">Hygiene.</span><span class="ln">Performance.</span></h1>
+      <p class="lede">Engineered stainless steel for every professional kitchen. We design, manufacture, install and maintain equipment that is built for professionals and made to last.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://wa.me/917075976663?text=Hi%20Inoxis%20Steel%20Industry%2C%20I%20would%20like%20a%20quote." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a class="btn ghost" href="#range">Explore the range</a>
+      </div>
+      <ul class="tags"><li>Hotels</li><li>Restaurants</li><li>Cafes</li><li>Bakeries</li><li>Cloud kitchens</li><li>Hospitals</li></ul>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="glow"></div>
+      <img id="heroImg" src="img/single.jpg" alt="Inoxis single burner Korean range in stainless steel with the burner glowing red" width="650" height="555">
+      <div class="chip c1"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg>Stainless steel body</div>
+      <div class="chip c2"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>High heat output</div>
+      <div class="chip c3"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Durable and long lasting</div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>Premium SS fabrication</span><span>Customized solutions</span><span>Durable and hygienic</span><span>Installation and support</span><span>AMC services</span>
+    <span>Premium SS fabrication</span><span>Customized solutions</span><span>Durable and hygienic</span><span>Installation and support</span><span>AMC services</span>
+  </div>
+</div>
+
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat rv"><b><span data-to="304">304</span></b><span>Hospital grade stainless steel</span></div>
+    <div class="stat rv" style="--d:.08s"><b><span data-to="1">1</span><small>week</small></b><span>To set up a commercial kitchen</span></div>
+    <div class="stat rv" style="--d:.16s"><b><span data-to="5">5</span></b><span>Stage kitchen flow, planned end to end</span></div>
+    <div class="stat rv" style="--d:.24s"><b><span data-to="100">100</span><small>%</small></b><span>Stainless steel, made to last</span></div>
+  </div>
+</section>
+
+<section class="sec" id="range">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="eyebrow">Our range</p><h2>Steel for every station</h2></div>
+      <p class="rv" style="--d:.1s">From a heavy Korean burner for bulk biryani to hospital trolleys in SS 304, every piece is fabricated in stainless steel and finished for daily use.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Product range">
+      <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">Cooking ranges</button>
+      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">Kitchen equipment</button>
+      <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3">Hospital steel</button>
+    </div>
+
+    <div class="panel on" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="pic">
+        <img src="img/range.jpg" alt="Three burner SS Korean heavy cooking range" width="1190" height="640">
+      </div>
+      <div class="info">
+        <p class="eyebrow">SS Korean heavy cooking range</p>
+        <h3>Built for bulk biryani</h3>
+        <p class="sub">A high performance, heavy duty range designed for bulk biryani and large volume cooking.</p>
+        <ul class="checks"><li>Heavy duty, high heat Korean burner</li><li>Premium stainless steel construction</li><li>Durable and long lasting</li><li>Easy to operate and maintain</li></ul>
+        <p class="lab">Available in</p>
+        <ul class="pills"><li>Single</li><li>1 burner</li><li>2 burner</li><li>3 burner</li></ul>
+        <p class="lab">Ideal for</p>
+        <ul class="pills"><li>Restaurants</li><li>Hotels</li><li>Caterers</li><li>Cloud kitchens</li></ul>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+      <div class="pic"><img src="img/lineup.jpg" alt="Inoxis commercial kitchen equipment lineup: work tables, sinks, refrigeration, display units and burners" width="1222" height="950"></div>
+      <div class="info">
+        <p class="eyebrow">Commercial kitchen equipment</p>
+        <h3>One maker, the whole line</h3>
+        <p class="sub">Design, fabrication, installation and maintenance of stainless steel equipment, with custom fabrication to fit your space.</p>
+        <ul class="checks"><li>SS work tables: strong, durable, built for daily use</li><li>SS sink units: hygienic, reliable, easy to maintain</li><li>SS racks: organized storage, maximum strength</li><li>SS equipment: high performance, long lasting</li><li>Custom fabrication: tailor made to fit your needs</li></ul>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+      <div class="pic"><img src="img/hospital.jpg" alt="Hospital grade stainless steel trolleys, stands, cabinets, sinks and racks" width="1400" height="797"></div>
+      <div class="info">
+        <p class="eyebrow">Hospital stainless steel equipment</p>
+        <h3>Hygienic. Durable. Easy to clean.</h3>
+        <p class="sub">Hospital grade SS 304 for wards, theatres and stores.</p>
+        <ul class="pills" style="margin-bottom:16px"><li>Medication / utility trolley</li><li>Dressing trolley with bowls</li><li>Mayo instrument stand</li><li>Bedside cabinet</li><li>Instrument trolley, 2 or 3 tier</li><li>SS working table</li><li>Scrub sink, 1, 2 or 3 station</li><li>Instrument rack</li></ul>
+        <p class="lab">Ideal for</p>
+        <ul class="pills"><li>ICU</li><li>OT</li><li>Wards</li><li>Treatment rooms</li><li>Laboratories</li><li>Pharmacy and stores</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="eyebrow">Drawing to delivery</p><h2>Your complete commercial kitchen partner</h2></div>
+      <p class="rv" style="--d:.1s">Manufacturing premium stainless steel kitchen equipment, and looking after it from the first drawing to the service call after handover.</p>
+    </div>
+    <div class="proc">
+      <div class="proc-pic rv"><img src="img/drawing.jpg" alt="Dimensioned blueprint of a steel counter beside the finished stainless steel unit" width="1172" height="1060"></div>
+      <ol class="tl" id="tl">
+        <li><h3>Consultation</h3><p>Tell us your menu, space and volumes. We plan the kitchen before you buy any equipment.</p></li>
+        <li><h3>Design</h3><p>Kitchen layout and 3D design, with dimensioned drawings for every unit.</p></li>
+        <li><h3>Supply</h3><p>Stainless steel equipment fabricated in Hyderabad to your drawings and delivered on time.</p></li>
+        <li><h3>Installation</h3><p>Civil work coordination, MEP, exhaust and HVAC planning and equipment setup, handled together.</p></li>
+        <li><h3>After-sales service</h3><p>Support when you need it and AMC services to keep the kitchen running.</p></li>
+      </ol>
+    </div>
+
+    <div class="week rv">
+      <img src="img/oneweek.jpg" alt="Finished stainless steel commercial kitchen with chimney hood and cooking range" width="1240" height="620">
+      <div>
+        <p class="eyebrow">Kitchen layout and design</p>
+        <h3>Set up your commercial kitchen in just 1 week</h3>
+        <ul class="checks"><li>Full kitchen design and installation</li><li>Civil work coordination</li><li>MEP planning and execution</li><li>Top quality equipment setup</li><li>Exhaust and HVAC planning and execution</li><li>Compliance with food safety regulations (FSSAI)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec concept">
+  <div class="wrap">
+    <p class="eyebrow rv">From concept to completion</p>
+    <h2 class="rv" style="margin-top:12px">We don't just build equipment. We build <em>efficient kitchens.</em></h2>
+    <div class="stages" id="strip" style="margin-top:8px">
+      <div class="stage rv"><span class="tag">Before</span><div class="frame"><img src="img/stage-before.jpg" alt="An empty bare concrete room" width="469" height="442"></div><h3>Your space</h3><p>The empty room you start with.</p></div>
+      <div class="arrow rv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="stage rv" style="--d:.12s"><span class="tag">3D design</span><div class="frame"><img src="img/layout.jpg" alt="3D cutaway plan of a commercial kitchen layout" width="1224" height="1032"></div><h3>Our design</h3><p>A 3D plan of your kitchen before any steel is cut.</p></div>
+      <div class="arrow rv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="stage rv" style="--d:.24s"><span class="tag">After</span><div class="frame"><img src="img/stage-after.jpg" alt="Finished stainless steel kitchen with chimney hood" width="504" height="442"></div><h3>Your dream kitchen</h3><p>Installed, finished and ready to cook.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="factory">
+  <div class="wrap vid-grid">
+    <div class="vid-copy">
+      <p class="eyebrow rv">Inside our factory</p>
+      <h2 class="rv">Not just equipment. A kitchen solution.</h2>
+      <p class="lead rv">Take a walk through the Inoxis workshop and see how every unit is fabricated, welded and finished before it reaches your kitchen.</p>
+      <ul class="checks rv">
+        <li>Genuine stainless steel in every project</li>
+        <li>Complete kitchen solutions, not only equipment</li>
+        <li>Free visit if you have a requirement</li>
+      </ul>
+      <div class="cta-row" style="animation:none;margin-top:26px">
+        <a class="btn primary" href="https://wa.me/917075976665?text=Hi%20Inoxis%20Steel%20Industry%2C%20I%20would%20like%20a%20free%20visit." target="_blank" rel="noopener">WhatsApp +91 70759 76665</a>
+      </div>
+    </div>
+    <div class="vid rv" style="--d:.1s" id="vid">
+      <video id="factoryVideo" src="img/showcase.mp4" poster="img/showcase-poster.jpg" playsinline preload="metadata" aria-label="Walkthrough of the Inoxis Steel Industry workshop"></video>
+      <button class="play" id="vidPlay" type="button" aria-label="Play the factory walkthrough"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><small>Watch the walkthrough</small></button>
+      <div class="vctl" id="vctl"><button id="vpp" type="button" aria-label="Play or pause"></button><span id="vt">0:00</span><input id="vseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through the video"><span id="vd">0:00</span><button id="vmute" type="button" aria-label="Mute or unmute"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="layout">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="eyebrow">Commercial kitchen layout</p><h2>Plan your kitchen before buying equipment</h2></div>
+      <p class="rv" style="--d:.1s">A well planned kitchen improves efficiency, ensures hygiene and helps you get the most from your space and investment. Tap a stage to see where it sits.</p>
+    </div>
+    <div class="lay">
+      <div class="lay-stage rv">
+        <img src="img/layout.jpg" alt="3D cutaway of a commercial kitchen showing receiving, preparation, cooking, washing and dispatch zones" width="1224" height="950">
+        <button class="dot on" data-i="0" style="left:19%;top:13%" aria-label="Stage 1, receiving and storage">1</button>
+        <button class="dot" data-i="1" style="left:50%;top:48%" aria-label="Stage 2, preparation">2</button>
+        <button class="dot" data-i="2" style="left:62%;top:15%" aria-label="Stage 3, cooking">3</button>
+        <button class="dot" data-i="3" style="left:13%;top:44%" aria-label="Stage 4, washing">4</button>
+        <button class="dot" data-i="4" style="left:89%;top:69%" aria-label="Stage 5, dispatch">5</button>
+      </div>
+      <ol class="steps rv" style="--d:.12s">
+        <li><button class="on" data-i="0"><b>1 · Receiving and storage</b><span>Raw materials in. Quality out.</span></button></li>
+        <li><button data-i="1"><b>2 · Preparation</b><span>A clean, safe and organized food prep area.</span></button></li>
+        <li><button data-i="2"><b>3 · Cooking</b><span>A high performance cooking line for consistent results.</span></button></li>
+        <li><button data-i="3"><b>4 · Washing</b><span>Clean dishes. Smooth flow.</span></button></li>
+        <li><button data-i="4"><b>5 · Dispatch</b><span>Fresh food. On time.</span></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><p class="eyebrow">Why choose Inoxis</p><h2>Built to withstand. Made to perform.</h2></div>
+      <p class="rv" style="--d:.1s">From concept to completion, we are committed to delivering stainless steel solutions that empower your business to perform at its best.</p>
+    </div>
+    <div class="why-top">
+      <div class="pic rv"><img src="img/partner.jpg" alt="Inoxis team member standing in front of refrigerators, display counters and a cooking range" width="1282" height="716"></div>
+      <div class="kit rv" style="--d:.1s"><img src="img/kitchen.jpg" alt="Stainless steel professional kitchen with hanging utensils and pots on a range" width="586" height="470"></div>
+    </div>
+    <div class="grid6">
+      <div class="why rv"><svg viewBox="0 0 48 48"><path d="M8 14l16-8 16 8-16 8-16-8z"/><path d="M8 24l16 8 16-8"/><path d="M8 34l16 8 16-8"/></svg><h3>Genuine JSL stainless steel</h3><p>No compromise on quality.</p></div>
+      <div class="why rv" style="--d:.08s"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg><h3>Precision manufacturing</h3><p>Perfect finish and long life.</p></div>
+      <div class="why rv" style="--d:.16s"><svg viewBox="0 0 48 48"><path d="M6 40L40 6l4 4L10 44H6v-4z"/><path d="M30 16l4 4"/><path d="M8 12h14M8 20h8"/></svg><h3>Custom kitchen designs</h3><p>As per your space and needs.</p></div>
+      <div class="why rv"><svg viewBox="0 0 48 48"><path d="M4 12h26v22H4zM30 20h9l5 7v7H30"/><circle cx="14" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></svg><h3>On-time delivery</h3><p>We value your time.</p></div>
+      <div class="why rv" style="--d:.08s"><svg viewBox="0 0 48 48"><path d="M8 28v-6a16 16 0 0 1 32 0v6"/><rect x="5" y="26" width="8" height="12" rx="3"/><rect x="35" y="26" width="8" height="12" rx="3"/><path d="M40 38c0 4-4 5-10 5"/></svg><h3>After-sales support</h3><p>Always here for you, with AMC services.</p></div>
+      <div class="why rv" style="--d:.16s"><svg viewBox="0 0 48 48"><path d="M24 5l15 5v12c0 10-6 17-15 21C15 39 9 32 9 22V10l15-5z"/><path d="M17 24l5 5 9-10"/></svg><h3>Trusted by professionals</h3><p>Hotels, restaurants, hospitals and more.</p></div>
+    </div>
+    <div class="range-chips rv">
+      <span class="lab">Our range of equipment</span>
+      <span class="c">Cooking ranges</span><span class="c">Working tables</span><span class="c">Sink units</span><span class="c">Storage units</span><span class="c">Service equipment</span><span class="c">Chimney and ducting</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap c-grid">
+    <div>
+      <p class="eyebrow rv">Get in touch</p>
+      <h2 class="rv">Let's build your kitchen <em>the right way.</em></h2>
+      <p class="lead rv">From design to delivery, we manage everything. Send us your requirement and we will send you a quote.</p>
+      <ul class="details rv">
+        <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><b>Call or WhatsApp</b><span>+91 70759 76663</span><br><span>+91 70759 76665</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Location</b><span>Hyderabad, Telangana, India</span></div></li>
+        <li><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg><div><b>Instagram</b><a class="ig" href="https://www.instagram.com/inoxissteelindustry/" target="_blank" rel="noopener">@inoxissteelindustry</a></div></li>
+      </ul>
+    </div>
+    <form class="form rv" id="quote" style="--d:.1s" autocomplete="off">
+      <h3>Request a quote</h3>
+      <label for="q-need">What do you need?
+        <select id="q-need"><option>Commercial kitchen setup</option><option>Cooking range / Korean burner</option><option>Work tables, sinks or racks</option><option>Refrigeration or display units</option><option>Hospital stainless steel equipment</option><option>Custom fabrication</option></select>
+      </label>
+      <label for="q-name">Your name<input id="q-name" type="text" placeholder="Name"></label>
+      <label for="q-biz">Business type<input id="q-biz" type="text" placeholder="Restaurant, hotel, hospital, cloud kitchen"></label>
+      <label for="q-msg">Details<textarea id="q-msg" placeholder="Size of kitchen, number of burners, timeline"></textarea></label>
+      <a class="btn primary" id="q-send" href="https://wa.me/917075976663" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <small>This opens WhatsApp with your message ready to send.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><img src="img/logo.jpg" alt="Inoxis Steel Industry" width="154" height="36"></div>
+    <p><b>Crafted with precision. Built for performance.</b></p>
+    <p>Commercial kitchen equipment manufacturer and supplier · Hyderabad, Telangana · <a href="https://www.instagram.com/inoxissteelindustry/" target="_blank" rel="noopener" style="color:#fff">Instagram</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* scroll progress, process fill, hero parallax */
+  var bar=$('#bar'),tl=$('#tl'),tli=$$('#tl li'),hero=$('#heroImg');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';
+    if(tl){
+      var r=tl.getBoundingClientRect(),mid=innerHeight*.6;
+      var p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
+      tl.style.setProperty('--p',p.toFixed(3));
+      tli.forEach(function(li){var t=li.getBoundingClientRect().top;li.classList.toggle('on',t<mid)});
+    }
+    if(hero&&!reduce&&scrollY<900)hero.style.transform='translateY('+(scrollY*.06)+'px)';
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  /* hero tilt on pointer */
+  var hv=$('#heroVisual');
+  if(hv&&!reduce&&matchMedia('(pointer:fine)').matches){
+    hv.addEventListener('pointermove',function(e){
+      var b=hv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      hero.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*6)+'deg) translateY('+(scrollY*.06)+'px)';
+    });
+    hv.addEventListener('pointerleave',function(){hero.style.transform='translateY('+(scrollY*.06)+'px)'});
+  }
+
+  /* reveal on scroll, counters, strip wipe */
+  var rv=$$('.rv'),strip=$('#strip'),nums=$$('[data-to]');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add('in');io.unobserve(e.target);
+      $$('[data-to]',e.target).forEach(count);
+    })},{threshold:.15});
+    rv.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('pre');io.observe(el)}else{$$('[data-to]',el).forEach(count)}});
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');so.unobserve(e.target)}})},{threshold:.25});
+    if(strip)so.observe(strip);
+    setTimeout(function(){rv.forEach(function(el){el.classList.add('in')});if(strip)strip.classList.add('in')},6000);
+  }else if(strip){strip.classList.add('nojs')}
+  function count(el){
+    var to=+el.getAttribute('data-to');if(el._done||reduce)return;el._done=1;
+    var t0=performance.now(),d=1300;
+    (function f(t){var k=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=Math.round(v);if(k<1)requestAnimationFrame(f)})(t0);
+  }
+
+  /* tabs */
+  var tabs=$$('.tab');
+  function pick(t){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
+    $$('.panel').forEach(function(p){p.classList.toggle('on',p.id===t.getAttribute('aria-controls'))});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();pick(n)}
+    });
+  });
+
+  /* kitchen layout explorer */
+  var dots=$$('.dot'),btns=$$('.steps button');
+  function stage(i){dots.forEach(function(d){d.classList.toggle('on',+d.dataset.i===i)});btns.forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)})}
+  dots.concat(btns).forEach(function(el){el.addEventListener('click',function(){stage(+el.dataset.i)});el.addEventListener('mouseenter',function(){stage(+el.dataset.i)})});
+
+  /* factory video */
+  var fv=$('#factoryVideo'),fp=$('#vidPlay');
+  if(fv&&fp){
+    var vpp=$('#vpp'),vs=$('#vseek'),vt=$('#vt'),vd=$('#vd'),vm=$('#vmute'),cap=$('small',fp),started=false,drag=false;
+    var I_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',
+        I_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+        I_VOL='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+        I_MUTE='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+    var fmt=function(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)};
+    var sync=function(){vpp.innerHTML=fv.paused?I_PLAY:I_PAUSE;vm.innerHTML=fv.muted?I_MUTE:I_VOL};
+    var tick=function(){
+      vt.textContent=fmt(fv.currentTime);
+      if(isFinite(fv.duration)&&fv.duration>0){vd.textContent=fmt(fv.duration);if(!drag)vs.value=Math.round(fv.currentTime/fv.duration*1000)}
+    };
+    var toggle=function(){if(fv.paused){var p=fv.play();if(p&&p.catch)p.catch(function(){})}else{fv.pause()}};
+    fp.addEventListener('click',toggle);vpp.addEventListener('click',toggle);fv.addEventListener('click',toggle);
+    fv.addEventListener('play',function(){started=true;fp.hidden=true;sync()});
+    fv.addEventListener('pause',function(){fp.hidden=false;if(cap)cap.textContent=fv.ended?'Watch again':(started?'Resume':'Watch the walkthrough');sync()});
+    fv.addEventListener('ended',function(){fp.hidden=false;if(cap)cap.textContent='Watch again';sync()});
+    ['timeupdate','loadedmetadata','durationchange'].forEach(function(n){fv.addEventListener(n,tick)});
+    vs.addEventListener('input',function(){drag=true;if(isFinite(fv.duration)&&fv.duration>0){fv.currentTime=vs.value/1000*fv.duration}vt.textContent=fmt(fv.currentTime)});
+    vs.addEventListener('change',function(){drag=false;tick()});
+    vm.addEventListener('click',function(){fv.muted=!fv.muted;sync()});
+    sync();tick();
+  }
+
+  /* WhatsApp message builder */
+  var ids=['q-need','q-name','q-biz','q-msg'],send=$('#q-send');
+  function build(){
+    var v=ids.map(function(i){return $('#'+i).value.trim()});
+    var m='Hi Inoxis Steel Industry, I need: '+v[0]+'.'+(v[1]?' Name: '+v[1]+'.':'')+(v[2]?' Business: '+v[2]+'.':'')+(v[3]?' Details: '+v[3]:'');
+    send.href='https://wa.me/917075976663?text='+encodeURIComponent(m);
+  }
+  ids.forEach(function(i){$('#'+i).addEventListener('input',build)});
+  $('#quote').addEventListener('submit',function(e){e.preventDefault()});build();
+})();
+</script>
+
+</body>
+</html>
